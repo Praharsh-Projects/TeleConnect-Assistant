@@ -1,0 +1,95 @@
+:root {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: radial-gradient(circle at top, #ecfeff, #f8fafc 60%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.chat-shell {
+  margin-top: 1rem;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.session {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 0.75rem;
+}
+
+.messages {
+  min-height: 320px;
+  max-height: 50vh;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: #f8fafc;
+}
+
+.placeholder {
+  color: #64748b;
+}
+
+.bubble {
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+
+.bubble.user {
+  background: #dbeafe;
+  margin-left: 15%;
+}
+
+.bubble.bot {
+  background: #dcfce7;
+  margin-right: 15%;
+}
+
+.bubble p {
+  margin: 0.25rem 0 0;
+}
+
+.composer {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.composer input {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.composer button {
+  border: none;
+  background: #0f766e;
+  color: white;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
