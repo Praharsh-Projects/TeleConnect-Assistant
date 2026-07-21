@@ -1,19 +1,28 @@
-import os
+from collections.abc import Generator
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from fastapi import Request
+from sqlalchemy import Engine, create_engine
+from sqlalchemy.orm import Session, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./teleconnect.db")
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-Base = declarative_base()
+from .db_models import Base
 
 
-def get_db():
-    db = SessionLocal()
+class Database:
+    def __init__(self, database_url: str):
+        connect_args = {"check_same_thread": False} if database_url.startswith("sqlite") else {}
+        self.engine: Engine = create_engine(database_url, connect_args=connect_args)
+        self.session_factory = sessionmaker(autocommit=False, autoflush=False, bind=self.engine)
+
+    def create_schema(self) -> None:
+        Base.metadata.create_all(bind=self.engine)
+
+    def close(self) -> None:
+        self.engine.dispose()
+
+
+def get_db(request: Request) -> Generator[Session, None, None]:
+    session = request.app.state.database.session_factory()
     try:
-        yield db
+        yield session
     finally:
-        db.close()
+        session.close()

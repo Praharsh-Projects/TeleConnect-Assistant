@@ -6,19 +6,38 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:///./teleconnect.db
-      - KNOWLEDGE_BASE_PATH=/app/knowledge_base/telecom_faq.md
-      - USE_OPENAI=false
+      TELECONNECT_ENVIRONMENT: development
+      TELECONNECT_DATABASE_URL: sqlite:////app/data/teleconnect.db
+      TELECONNECT_KNOWLEDGE_DATABASE_PATH: /app/data/knowledge.db
+      TELECONNECT_KNOWLEDGE_BASE_PATH: /app/knowledge_base/telecom_faq.md
+      TELECONNECT_ASSISTANT_CONFIG_PATH: /app/config/assistant.yaml
+      TELECONNECT_AUTH_SECRET: ${TELECONNECT_AUTH_SECRET:-local-compose-auth-secret}
+      TELECONNECT_OAUTH_CLIENT_ID: ${TELECONNECT_OAUTH_CLIENT_ID:-teleconnect-local-client}
+      TELECONNECT_OAUTH_CLIENT_SECRET: ${TELECONNECT_OAUTH_CLIENT_SECRET:-teleconnect-local-secret}
+      TELECONNECT_TWILIO_AUTH_TOKEN: ${TELECONNECT_TWILIO_AUTH_TOKEN:-local-compose-twilio-token}
+      TELECONNECT_PUBLIC_BASE_URL: ${TELECONNECT_PUBLIC_BASE_URL:-http://localhost:8000}
+      TELECONNECT_LLM_PROVIDER: ${TELECONNECT_LLM_PROVIDER:-deterministic}
+      TELECONNECT_OLLAMA_URL: ${TELECONNECT_OLLAMA_URL:-http://host.docker.internal:11434}
+      TELECONNECT_OLLAMA_MODEL: ${TELECONNECT_OLLAMA_MODEL:-qwen2.5:7b-instruct}
     volumes:
-      - ./knowledge_base:/app/knowledge_base
+      - teleconnect-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     ports:
-      - "5173:5173"
-    environment:
-      - VITE_API_BASE_URL=http://localhost:8000
+      - "5173:8080"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+
+volumes:
+  teleconnect-data:
