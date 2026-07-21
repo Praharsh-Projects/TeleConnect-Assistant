@@ -1,0 +1,5 @@
+environment: uat
+auth_required: true
+llm_provider: ollama
+structured_logging: true
+deployment_gate: regression-and-security-review

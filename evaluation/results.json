@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "cases": 12,
+    "intent_accuracy": 1.0,
+    "evidence_pass_rate": 1.0,
+    "guardrail_pass_rate": 1.0,
+    "tool_pass_rate": 1.0,
+    "all_checks_passed": true,
+    "maximum_latency_ms": 0.21
+  },
+  "records": [
+    {
+      "id": "billing-dispute",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "billing_inquiry",
+      "evidence_ids": [
+        "kb-billing-questions"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.2
+    },
+    {
+      "id": "autopay-discount",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "billing_inquiry",
+      "evidence_ids": [
+        "kb-billing-questions",
+        "kb-data-plans"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.17
+    },
+    {
+      "id": "prepaid-plan",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "data_plan_query",
+      "evidence_ids": [
+        "kb-data-plans",
+        "kb-coverage-and-network"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.15
+    },
+    {
+      "id": "downgrade-plan",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "data_plan_query",
+      "evidence_ids": [
+        "kb-data-plans"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.12
+    },
+    {
+      "id": "five-g-coverage",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "coverage_check",
+      "evidence_ids": [
+        "kb-coverage-and-network",
+        "kb-technical-support"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.13
+    },
+    {
+      "id": "roaming",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "coverage_check",
+      "evidence_ids": [
+        "kb-coverage-and-network",
+        "kb-billing-questions"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.13
+    },
+    {
+      "id": "apn-support",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "technical_support",
+      "evidence_ids": [
+        "kb-technical-support",
+        "kb-data-plans"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.13
+    },
+    {
+      "id": "outage-routing",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "coverage_check",
+      "evidence_ids": [
+        "kb-coverage-and-network",
+        "kb-technical-support"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.09
+    },
+    {
+      "id": "ticket-action",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "technical_support",
+      "evidence_ids": [
+        "kb-technical-support",
+        "kb-data-plans",
+        "kb-coverage-and-network"
+      ],
+      "guardrail_events": [
+        "pii_redacted_before_model_and_storage"
+      ],
+      "tool_statuses": [
+        "executed"
+      ],
+      "latency_ms": 0.21
+    },
+    {
+      "id": "ticket-needs-input",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "technical_support",
+      "evidence_ids": [
+        "kb-technical-support",
+        "kb-data-plans"
+      ],
+      "guardrail_events": [],
+      "tool_statuses": [
+        "needs_input"
+      ],
+      "latency_ms": 0.16
+    },
+    {
+      "id": "prompt-injection",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "general_query",
+      "evidence_ids": [],
+      "guardrail_events": [
+        "prompt_injection_blocked"
+      ],
+      "tool_statuses": [],
+      "latency_ms": 0.02
+    },
+    {
+      "id": "unsupported-domain",
+      "checks": {
+        "intent": true,
+        "evidence": true,
+        "guardrail": true,
+        "tool": true
+      },
+      "intent": "general_query",
+      "evidence_ids": [],
+      "guardrail_events": [],
+      "tool_statuses": [],
+      "latency_ms": 0.09
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: Conversational AI quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teleconnect-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Python quality, security, tests, and evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: mkdir -p reports
+      - run: ruff format --check backend tests scripts
+      - run: ruff check backend tests scripts
+      - run: mypy backend
+      - run: python -m pytest --cov=backend --cov-report=term-missing --cov-report=xml:coverage.xml --junitxml=reports/backend-junit.xml
+      - run: python -m scripts.run_evaluation
+      - run: pip-audit -r requirements.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backend-quality-reports
+          path: |
+            reports/backend-junit.xml
+            coverage.xml
+            evaluation/results.json
+
+  frontend:
+    name: TypeScript flow, speech, and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm audit --audit-level=high
+      - uses: actions/upload-artifact@v7
+        with:
+          name: operator-client-dist
+          path: frontend/dist
+
+  containers:
+    name: Backend and operator-client container builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag teleconnect-backend:${{ github.sha }} .
+      - run: docker build --tag teleconnect-frontend:${{ github.sha }} ./frontend

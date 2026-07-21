@@ -1,0 +1,5 @@
+environment: production
+auth_required: true
+llm_provider: externally-configured
+structured_logging: true
+deployment_gate: signed-release-approval

@@ -1,0 +1,5 @@
+environment: development
+auth_required: true
+llm_provider: deterministic
+structured_logging: true
+deployment_gate: local-tests
